@@ -40,7 +40,7 @@ jobs:
         run: |
           for f in \
             "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Vanilla.dat" \
-            "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix._Radical.dat" \
+            "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Radical.dat" \
             "readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html" \
             "readme.css"; do
             path="release-package/$FOLDER/$f"

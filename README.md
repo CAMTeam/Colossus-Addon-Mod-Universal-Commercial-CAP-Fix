@@ -42,7 +42,7 @@ The fix is **universal**: it works with CAM, SPAM and vanilla games alike. Besid
 
 The fix is an **Exemplar Patch**: instead of replacing the whole Demand Simulator exemplar, it changes only the *Commercial Cap Relief for Connections* property, so it stays compatible with any RCI controller.
 
-This repository stores the content of the mod's `.dat` files as **plain text**, so every change can be reviewed, compared and tracked with Git instead of being hidden inside a binary package. The release archive is built automatically from these sources and is identical to the hand-made one.
+This repository stores the content of the mod's `.dat` files as **plain text**, so every change can be reviewed, compared and tracked with Git instead of being hidden inside a binary package. The release archive is built automatically from these sources.
 
 ## Variants
 
@@ -51,7 +51,7 @@ The mod ships two variants: install **only one** of them.
 | Variant | `.dat` file | Entries | Description |
 |---|---|:---:|---|
 | [Vanilla](0%20Universal%20Fixes/CAM_Universal_CAP_Fix_Vanilla) | `CAM_Universal_CAP_Fix_Vanilla.dat` | 1 | Closer to the original game, with the essential RHW fix. |
-| [Radical](0%20Universal%20Fixes/CAM_Universal_CAP_Fix._Radical) | `CAM_Universal_CAP_Fix._Radical.dat` | 1 | Less car-centric: higher CAP relief for mass transit, streets and one-way roads, and a penalty for water pipes and power lines. |
+| [Radical](0%20Universal%20Fixes/CAM_Universal_CAP_Fix_Radical) | `CAM_Universal_CAP_Fix_Radical.dat` | 1 | Less car-centric: higher CAP relief for mass transit, streets and one-way roads, and a penalty for water pipes and power lines. |
 
 ## Commercial CAP values
 
@@ -59,7 +59,7 @@ Commercial CAP relief granted by each type of neighbour connection, as stored in
 
 | # | Network | Vanilla | Radical |
 |:---:|---|---:|---:|
-| 1 | Road | 100000 | 10000 |
+| 1 | Road | 10000 | 10000 |
 | 2 | Railroad | 10000 | 40000 |
 | 3 | Elevated Highway | 100000 | 100000 |
 | 4 | Street | 0 | 10000 |
@@ -83,7 +83,7 @@ Each `.dat` file is stored as a folder with the same name, with one subfolder pe
 │   ├── CAM_Universal_CAP_Fix_Vanilla/      → CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Vanilla.dat
 │   │   ├── Cohort/                           Exemplar Patch cohort
 │   │   └── DBPF.ini                          header dates of the released .dat
-│   └── CAM_Universal_CAP_Fix._Radical/     → CAM/0 Universal Fixes/CAM_Universal_CAP_Fix._Radical.dat
+│   └── CAM_Universal_CAP_Fix_Radical/     → CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Radical.dat
 │       ├── Cohort/
 │       └── DBPF.ini
 ├── package/                                → copied unchanged into the release archive
@@ -159,11 +159,11 @@ The output goes to `build/CAM/`, the same layout as the release archive, so the 
 
 ```text
 build/CAM/0 Universal Fixes/
-├── CAM_Universal_CAP_Fix._Radical.dat
+├── CAM_Universal_CAP_Fix_Radical.dat
 └── CAM_Universal_CAP_Fix_Vanilla.dat
 ```
 
-Like the released files, cohorts are QFS-compressed and listed in a Directory (DIR) entry. Built from the unmodified sources, both `.dat` files are **byte-identical** to the released ones.
+Like the released files, cohorts are QFS-compressed and listed in a Directory (DIR) entry. With the dates in `DBPF.ini`, the build reproduces a released `.dat` byte for byte from its sources.
 
 To assemble the complete release folder (`CAM` plus the files of `package/`) in `release-package/`, run:
 
@@ -191,7 +191,7 @@ The workflows in `.github/workflows` run only for the `master` branch:
 - `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v1.1.0-rc.1` for a prerelease). It refuses tags on commits
   that are not in `master` and tags that do not match the [`VERSION`](VERSION) file. Then the reusable workflow of
   [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds
-  `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip`, with the same content as the hand-made archive
+  `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip`, with the same layout as the hand-made archive
   (`Colossus Addon Mod - Universal Commercial CAP Fix/` with `CAM/`, the readme and its stylesheet), attests the zip
   and the `.dat` files, and leaves them in a draft release.
 
@@ -238,7 +238,8 @@ No other dependencies are required.
 
 1. Download the latest archive from [Releases](../../releases/latest), or build the files with `python tools/make_package.py` (see [Building the .dat files](#building-the-dat-files)). The mod can also be installed with [sc4pac](https://memo33.github.io/sc4pac/).
 2. Extract (or copy) the `CAM` folder into `Documents\SimCity 4\Plugins` (or the equivalent folder if you use a custom Plugins location).
-3. Delete either `CAM_Universal_CAP_Fix._Radical.dat` or `CAM_Universal_CAP_Fix_Vanilla.dat`, keeping the variant you want.
+3. Delete either `CAM_Universal_CAP_Fix_Radical.dat` or `CAM_Universal_CAP_Fix_Vanilla.dat`, keeping the variant you want.
+4. If you are updating from the hand-made archive, also delete `CAM_Universal_CAP_Fix._Radical.dat` (the old name of the Radical variant).
 
 > [!IMPORTANT]
 > Keep only **one** variant in your plugins.
