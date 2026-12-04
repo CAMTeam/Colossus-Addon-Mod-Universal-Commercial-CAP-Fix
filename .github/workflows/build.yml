@@ -41,8 +41,7 @@ jobs:
           for f in \
             "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Vanilla.dat" \
             "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Radical.dat" \
-            "readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html" \
-            "readme.css"; do
+            "readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html"; do
             path="release-package/$FOLDER/$f"
             if [ ! -s "$path" ]; then
               echo "::error::$path is missing or empty"

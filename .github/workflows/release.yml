@@ -60,6 +60,10 @@ jobs:
             echo "::error::Tag $TAG_NAME does not match $version in VERSION"
             exit 1
           fi
+          if ! grep -qF "Version $version" package/readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html; then
+            echo "::error::package/readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html does not show Version $version"
+            exit 1
+          fi
 
       - name: Read release names
         id: names
@@ -74,7 +78,7 @@ jobs:
       build-script: |
         set -euo pipefail
         # release-package/<folder>/ holds CAM/ (built from the text sources) and the files of package/,
-        # so the zip has one top folder and the same files as the hand-made archive.
+        # so the zip has one top folder, as in the hand-made archive.
         python3 tools/make_package.py -o release-package
       build-output: release-package
       artifact-name: ${{ needs.check.outputs.archive }}

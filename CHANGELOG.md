@@ -12,6 +12,7 @@ First version published from this repository, based on the hand-made `Colossus_A
 ### Changed
 
 - **Radical variant:** more weight to public transport. The CAP relief of neighbour connections rises from 40000 to 60000 for railroads and to 80000 for subway, light rail and monorail (from 30000 / 30000 / 40000), close to the 100000 of highways and above the 50000 of the Real Highway. Road networks are unchanged.
+- The readme in the archive now opens the [online documentation](https://camteam.github.io/docs/feature-guides/universal-cap-fix/); `readme.css` is removed.
 
 ### Added
 

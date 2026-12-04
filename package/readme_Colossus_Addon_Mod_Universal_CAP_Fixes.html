@@ -1,376 +1,47 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-
-
-
-
-
-  
-  
-  
-  
-  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-
-
-
-
-  
-
-
-  
-  
-  
-  
-  
-  
-  
-  <title>Colossus Addon Mod - Universal Commercial CAP Fix</title>
-  <link rel="stylesheet" type="text/css" href="readme.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="refresh" content="0; url=https://camteam.github.io/docs/feature-guides/universal-cap-fix/">
+<title>Colossus Addon Mod – Universal Commercial CAP Fix 2.1.0</title>
+<link rel="canonical" href="https://camteam.github.io/docs/feature-guides/universal-cap-fix/">
+<style>
+  :root { --bg: #f4f6f9; --card: #fff; --text: #1c2433; --muted: #5b6678; --border: #dbe1ea; --accent: #00838f; --accent-dark: #006064; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f141c; --card: #161d28; --text: #e4e9f1; --muted: #9aa6b8; --border: #2a3546; --accent: #26a6b2; --accent-dark: #4fc3cf; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text);
+         font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 560px; width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 36px 32px; text-align: center; }
+  .eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  h1 { margin: 6px 0 4px; font-size: 32px; line-height: 1.2; }
+  .version { margin: 0 0 20px; color: var(--muted); }
+  p { margin: 0 0 16px; }
+  .button { display: inline-block; margin: 8px 0 20px; padding: 12px 22px; border-radius: 8px; background: var(--accent); color: #fff;
+            font-weight: 700; text-decoration: none; }
+  .button:hover { background: var(--accent-dark); }
+  ul { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--border); font-size: 14px; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); font-size: 13px; margin: 18px 0 0; }
+</style>
 </head>
-
-
 <body>
-
-
-
-
-
-<div class="main">
-<div class="bannerfull">
-<h4>Colossus Addon Mod - Universal Commercial CAP Fix</h4>
-
-
-
-
-
-</div>
-
-
-
-
-
-<div class="regtext">
-<p>Colossus Addon Mod - Universal Commercial CAP Fix is the zero-day patch that permanently fixes the Commercial CAP bug affecting Real Highway (Dirty Road) in influencing commercial demand. The main purpose of this mod is to universally fix (i.e., compatible with CAM, SPAM, and Vanilla users) the low generation of commercial demand by Real Highway, add the creation of demand from neighborhood connections for streets and one-way roads and boost demand using mass transit (Subway, Elevated Rail, Railway, High-Speed Railway / Monorail and Pedestrian Streets) in addition to assigning a reduction of CAP (for balancing purposes) to water pipes and transmission lines.
-   The mod contains two variants:
-</p>
-
-</div>
-
-<div class="bannerfull"><a name="variantA"></a>
-<h4>&nbsp;Vanilla Variant</h4>
-</div>
-
-<div class="regtext">
-<p>The Vanilla variant is ideal if you want to maintain an experience closer to the game with the essential fix related to RHW.
-</p>
-<ul>
-
-  <li>Road: 10000</li>
-  
-  <li>Railroad: 10000 </li>  
-  
-  <li>Elevated Highway: 100000</li>
-
-  <li>Street: 0</li>  
-  
-  <li>Pipe: 0</li>
-  
-  <li>Power Line: 0</li>
-  
-  <li>Avenue: 20000</li>
-  
-  <li>Subway: 20000</li>
-  
-  <li>Lightrail: 20000</li>
-  
-  <li>Monorail: 20000</li>
-  
-  <li>One Way Road: 0</li>
-  
-  <li>Real Highway: 50000</li>
-  
-  <li>Ground Highway: 100000</li>
-
-</ul>
-</div>
-
-<div class="bannerfull"><a name="variantB"></a>
-<h4>&nbsp;Radical Variant</h4>
-</div>
-
-<div class="regtext">
-<p>The radical variant is recommended if you want to reduce the car-centric view of the game by increasing the CAP related to mass transit connections and introducing penalties related to transmission networks and water pipes.
-</p>
-<ul>
-
-  <li>Road: 10000</li>
-  
-  <li>Railroad: 60000</li>  
-  
-  <li>Elevated Highway: 100000</li>
-
-  <li>Street: 10000</li>  
-  
-  <li>Pipe: -1000</li>
-  
-  <li>Power Line: -1000</li>
-  
-  <li>Avenue: 20000</li>
-  
-  <li>Subway: 80000</li>
-  
-  <li>Lightrail: 80000</li>
-  
-  <li>Monorail: 80000</li>
-  
-  <li>One Way Road: 10000</li>
-  
-  <li>Real Highway: 50000</li>
-  
-  <li>Ground Highway: 100000</li>
-
-</ul>
-</div>
-
-
-<p>The mod was developed by the various members of the CAM Team who over time have brought modifications to improve this mod</p>
-
-
-<p>Please note that this pack <strong><em>may</em></strong>
-receive updates in the near future. Do not redistribute without asking
-first, mostly as doing so would complicate efforts to properly
-maintain, update, and provide technical support for the pack.</p>
-
-
-<p><span style="color: rgb(204, 0, 0);">WARNING: From version 2.5 onward Colossus Addon Mod works only with the digital version (1.1.641) of SimCity 4 (Microsfot Windows and Linux only). If you run CAM 2.5 or later on systems other than those listed, the mod may malfunction and no support is provided.</span>
-
-
-
-<div class="bannerfull"><a name="installation"></a>
-<h4>&nbsp;Installation</h4>
-
-
-
-
-
-</div>
-
-
-
-
-
-<div class="regtext">
-<p>This package is a simple .zip file. Just extract the CAM
-folder to your My Documents\SimCity 4\Plugins directory (or equivalent,
-if you have a custom Plugins folder location) or use SC4pac to install this mod</p>
-
-<p>After completing this procedure, you must delete file <strong><em>CAM_Universal_CAP_Fix_Radical.dat</em></strong> or <strong><em>CAM_Universal_CAP_Fix_Vanilla.dat</em></strong> in order to install the desired version of the fix.</p>
-
-<p>If you are updating from an earlier version, also delete <strong><em>CAM_Universal_CAP_Fix._Radical.dat</em></strong>: the Radical variant has been renamed.</p>
-</div>
-
-<div class="bannerfull"><a name="installation"></a>
-<h4>&nbsp;DLL Dependencies</h4>
-
-</div>
-
-<div class="regtext">
-<p>In order for the contents of this package to display correctly
-by taking advantage of the new DLL Mods requires the complete
-installation of the following dependencies(the below listed
-dependencies are covering a full install;
-for dependencies for individual collections see the list of contents section:</p>
-
-<ul>
-
-  </li>
-  
-    <li><a target="Resource Loading Hooks DLL for SimCity 4" href="https://community.simtropolis.com/files/file/36242-resource-loading-hooks-dll-for-simcity-4/" title="SC4ResourceLoadingHooks.dll">Resource Loading Hooks DLL for SimCity 4</a>
-- this file is needed to run the Exemplar Patch
-    <p><span style="color: rgb(204, 0, 0);">Compatible
-only with the digital version (1.1.641) of SimCity 4 (Microsfot Windows
-and Linux only).</span><br>
-
-    </p>
-
-  </li>
-
-</ul>
-
-</div>
-
-<div class="bannerfull"><a name="installation"></a>
-<h4>&nbsp;Dependencies</h4>
-
-
-</div>
-
-
-<div class="regtext">
-<p>The following files are required in order for the contents of
-this package to appear correctly (i.e., no "brown boxes" or missing
-textures) (the below listed dependencies are covering a full install;
-for dependencies for individual collections see the list of contents section):</p>
-
-
-<ul>
-
-<li> NONE </li>
-
-
-</ul>
-
-</div>
-
-<div class="bannerfull"><a name="credits"></a>
-<h4>&nbsp;Credits</h4>
-
-
-</div>
-
-<div class="regtext">
-<p>The following SimCity 4 community members contributed models,
-textures, and modding support to this collection:</p>
-
-
-
-
-
-<ul>
-
-
-
-
-
-  <li>Ulisse Wolf</li>
-  
-  <li>Tyberius06</li>  
-  
-  <li>Cyclone Boom</li>
-
-  <li>CorinaMarie</li>  
-  
-  <li>InvisiChem</li>
-  
-  <li>Indisguise</li>
-  
-  <li>BarbyW</li>
-  
-  <li>Wouanagaine</li>
-  
-  <li>JMyers2043</li>
-  
-  <li>Shoreman905</li>
-  
-  <li>Rayden</li>
-  
-  <li>MAS71</li>
-  
-  <li>Jplumbley</li>
-  
-  <li>Andreas</li>
-  
-  <li>Callagrafx</li>
-  
-  <li>Tropod</li>
-  
-  <li>RippleJet</li>
-  
-  <li>Tag one</li>
-  
-  <li>Memo33</li>
-
-  <li>Dragonsteincole</li>
-  
-  <li>xBlaze89x</li>
-  
-  <li>paeng</li>
-  
-  <li>Pegasus</li>
-  
-  <li>hugues aroux</li>
-
-</ul>
-
-
-
-
-
-<p>This package was assembled by Ulisse Wolf.</p>
-
-
-
-
-
-<h5 class="leftheading">Special Thanks</h5>
-
-
-
-
-
-<p>Webmaster &amp; administration staff at SC4Evermore and
-Simtropolis.</p>
-
-
-
-
-
-<p>And possibly others who may not have been mentioned. If your
-name has been forgotten or you're not on the list, then drop us a line,
-as it has been difficult to keep track of anyone/everyone that may of
-helped somewhere along the lines.</p>
-
-
-
-
-
-<p>And to the community itself, we would also like to thank you
-for your support, making mods such as this possible too. We're still at
-it after <strong>20 years</strong> thanks to you!</p>
-
-
-
-
-
-<p>And last but not least, a thanks for the Maxis individuals
-too, for the [paid] work that they did. ;-)</p>
-
-
-
-
-
-</div>
-
-
-
-
-
-
-<div class="footer">
-<p>&nbsp;&copy;2026 Simtropolis, and SC4Evermore</p>
-
-
-
-
-
-</div>
-
-
-
-
-
-</div>
-
-
-
-
-
-</div>
-
-
-
-
-
+<main>
+  <p class="eyebrow">Colossus Addon Mod · SimCity 4</p>
+  <h1>Universal Commercial CAP Fix</h1>
+  <p class="version">Version 2.1.0</p>
+  <p>The documentation of this mod is online. If it does not open by itself, use the button below.</p>
+  <a class="button" href="https://camteam.github.io/docs/feature-guides/universal-cap-fix/">Open the Universal CAP Fix guide</a>
+  <ul>
+    <li><a href="https://camteam.github.io/docs/getting-started/installing-the-universal-cap-fix/">Installing the Universal CAP Fix</a></li>
+    <li><a href="https://camteam.github.io/docs/feature-guides/universal-cap-fix/#choosing-a-variant">Choosing a variant</a></li>
+    <li><a href="https://github.com/CAMTeam/Colossus-Addon-Mod-Universal-Commercial-CAP-Fix">Source code and issues on GitHub</a></li>
+  </ul>
+  <p class="muted">Released under the GNU Lesser General Public License v2.1.</p>
+</main>
 </body>
 </html>

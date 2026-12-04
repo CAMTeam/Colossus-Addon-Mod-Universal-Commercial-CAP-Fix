@@ -42,6 +42,8 @@ The fix is **universal**: it works with CAM, SPAM and vanilla games alike. Besid
 
 The fix is an **Exemplar Patch**: instead of replacing the whole Demand Simulator exemplar, it changes only the *Commercial Cap Relief for Connections* property, so it stays compatible with any RCI controller.
 
+The player and modder documentation is online at **[camteam.github.io](https://camteam.github.io/docs/feature-guides/universal-cap-fix/)**; the readme in the release archive opens it.
+
 This repository stores the content of the mod's `.dat` files as **plain text**, so every change can be reviewed, compared and tracked with Git instead of being hidden inside a binary package. The release archive is built automatically from these sources.
 
 ## Variants
@@ -87,8 +89,7 @@ Each `.dat` file is stored as a folder with the same name, with one subfolder pe
 │       ├── Cohort/
 │       └── DBPF.ini
 ├── package/                                → copied unchanged into the release archive
-│   ├── readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html
-│   └── readme.css
+│   └── readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html   opens the online documentation
 ├── tools/
 │   ├── build_dat.py                        builds the .dat files
 │   └── make_package.py                     assembles the release folder
@@ -189,13 +190,14 @@ The workflows in `.github/workflows` run only for the `master` branch:
   and every pull request into `master`, and keeps the folder as a workflow artifact. Work on `staging` is built when
   it is merged or proposed into `master`.
 - `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v2.2.0-rc.1` for a prerelease). It refuses tags on commits
-  that are not in `master` and tags that do not match the [`VERSION`](VERSION) file. Then the reusable workflow of
+  that are not in `master`, tags that do not match the [`VERSION`](VERSION) file and a release readme that does not
+  show the same version. Then the reusable workflow of
   [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds
   `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip`, with the same layout as the hand-made archive
-  (`Colossus Addon Mod - Universal Commercial CAP Fix/` with `CAM/`, the readme and its stylesheet), attests the zip
+  (`Colossus Addon Mod - Universal Commercial CAP Fix/` with `CAM/` and the readme), attests the zip
   and the `.dat` files, and leaves them in a draft release.
 
-To release, bump `VERSION`, merge `staging` into `master`, then tag the merge commit and push the tag:
+To release, bump `VERSION` and the version in `package/readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html`, merge `staging` into `master`, then tag the merge commit and push the tag:
 
 ```sh
 git checkout master && git merge staging && git push origin master
@@ -249,7 +251,7 @@ No other dependencies are required.
 Bug reports and suggestions are welcome through [Issues](../../issues). For changes:
 
 1. Fork the repository and create a branch from `staging`.
-2. Edit the text cohorts, keeping the `CQZT1###` format and the matching `.TGI` files. If you change the CAP values, update the readme in `package/` and the table above too.
+2. Edit the text cohorts, keeping the `CQZT1###` format and the matching `.TGI` files. If you change the CAP values, update the table above and the [online documentation](https://github.com/CAMTeam/camteam.github.io) too.
 3. Run `python tools/build_dat.py` to make sure everything still builds, and test the result in game.
 4. Open a pull request against `staging` that describes what changes in the game and why.
 

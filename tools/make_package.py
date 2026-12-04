@@ -6,7 +6,7 @@
     python tools/make_package.py --names          # print version/folder/archive names (key=value) and exit
 
 The release folder holds the CAM folder built by tools/build_dat.py and the files in
-package/, copied unchanged, so it has the same content as the hand-made archive. The
+package/, copied unchanged, with the layout of the hand-made archive. The
 version comes from the VERSION file (MAJOR.MINOR.PATCH) and names the release tag; the
 folder and the archive keep the unversioned names of the hand-made archive.
 
