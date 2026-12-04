@@ -188,7 +188,7 @@ The workflows in `.github/workflows` run only for the `master` branch:
 - `build.yml` builds the `.dat` files and the release folder with `tools/make_package.py` on every push to `master`
   and every pull request into `master`, and keeps the folder as a workflow artifact. Work on `staging` is built when
   it is merged or proposed into `master`.
-- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v1.1.0-rc.1` for a prerelease). It refuses tags on commits
+- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v2.2.0-rc.1` for a prerelease). It refuses tags on commits
   that are not in `master` and tags that do not match the [`VERSION`](VERSION) file. Then the reusable workflow of
   [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds
   `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip`, with the same layout as the hand-made archive
@@ -199,7 +199,7 @@ To release, bump `VERSION`, merge `staging` into `master`, then tag the merge co
 
 ```sh
 git checkout master && git merge staging && git push origin master
-git tag v1.0.0 && git push origin v1.0.0
+git tag v2.1.0 && git push origin v2.1.0
 ```
 
 Anyone can check a download:

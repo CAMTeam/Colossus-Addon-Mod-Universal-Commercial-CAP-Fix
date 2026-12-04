@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0
+## 2.1.0
 
 First version published from this repository, based on the hand-made `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip` archive.
 
