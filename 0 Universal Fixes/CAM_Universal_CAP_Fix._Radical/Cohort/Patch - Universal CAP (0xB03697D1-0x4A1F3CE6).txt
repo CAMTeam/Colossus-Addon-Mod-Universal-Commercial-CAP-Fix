@@ -1,0 +1,6 @@
+CQZT1###
+ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
+PropCount=0x00000003
+0x00000020:{"Exemplar Name"}=String:1:{"Patch: Universal CAP"}
+0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0xE7E2C2DB,0x4A1F3CE6}
+0x4A1F38C5:{"Demand: Commercical Cap Relief for Connections"}=Float32:13:{10000,40000,100000,10000,-1000,-1000,20000,30000,30000,40000,10000,50000,100000}

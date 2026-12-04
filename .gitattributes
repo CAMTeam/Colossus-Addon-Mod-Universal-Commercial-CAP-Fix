@@ -1,0 +1,6 @@
+# Keep the sources byte-exact: the .dat files are rebuilt from them byte for byte, and the
+# files in package/ (CRLF line breaks) are shipped unchanged in the release.
+*.txt     -text
+*.TGI     -text
+*.ini     -text
+package/** -text

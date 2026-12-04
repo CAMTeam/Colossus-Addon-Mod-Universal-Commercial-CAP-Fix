@@ -1,0 +1,58 @@
+name: Build
+
+# Builds the .dat files and the release folder on every push to master and every pull request into master.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # A manual run builds only master.
+    if: ${{ github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read release names
+        id: names
+        run: python3 tools/make_package.py --names >> "$GITHUB_OUTPUT"
+
+      - name: Build release folder
+        run: python3 tools/make_package.py
+
+      - name: Verify release folder
+        env:
+          FOLDER: ${{ steps.names.outputs.folder }}
+        run: |
+          for f in \
+            "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix_Vanilla.dat" \
+            "CAM/0 Universal Fixes/CAM_Universal_CAP_Fix._Radical.dat" \
+            "readme_Colossus_Addon_Mod_Universal_CAP_Fixes.html" \
+            "readme.css"; do
+            path="release-package/$FOLDER/$f"
+            if [ ! -s "$path" ]; then
+              echo "::error::$path is missing or empty"
+              exit 1
+            fi
+          done
+          find release-package -type f | LC_ALL=C sort
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ github.event.repository.name }}-${{ steps.names.outputs.version }}-${{ github.sha }}
+          path: release-package/
