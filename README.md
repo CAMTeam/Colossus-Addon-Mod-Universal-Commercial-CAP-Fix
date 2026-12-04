@@ -51,7 +51,7 @@ The mod ships two variants: install **only one** of them.
 | Variant | `.dat` file | Entries | Description |
 |---|---|:---:|---|
 | [Vanilla](0%20Universal%20Fixes/CAM_Universal_CAP_Fix_Vanilla) | `CAM_Universal_CAP_Fix_Vanilla.dat` | 1 | Closer to the original game, with the essential RHW fix. |
-| [Radical](0%20Universal%20Fixes/CAM_Universal_CAP_Fix_Radical) | `CAM_Universal_CAP_Fix_Radical.dat` | 1 | Less car-centric: higher CAP relief for mass transit, streets and one-way roads, and a penalty for water pipes and power lines. |
+| [Radical](0%20Universal%20Fixes/CAM_Universal_CAP_Fix_Radical) | `CAM_Universal_CAP_Fix_Radical.dat` | 1 | Less car-centric: mass transit connections give much more CAP relief (railroad 60000, subway, light rail and monorail 80000, close to a highway), streets and one-way roads give some, water pipes and power lines take a little. |
 
 ## Commercial CAP values
 
@@ -60,15 +60,15 @@ Commercial CAP relief granted by each type of neighbour connection, as stored in
 | # | Network | Vanilla | Radical |
 |:---:|---|---:|---:|
 | 1 | Road | 10000 | 10000 |
-| 2 | Railroad | 10000 | 40000 |
+| 2 | Railroad | 10000 | 60000 |
 | 3 | Elevated Highway | 100000 | 100000 |
 | 4 | Street | 0 | 10000 |
 | 5 | Pipe | 0 | -1000 |
 | 6 | Power Line | 0 | -1000 |
 | 7 | Avenue | 20000 | 20000 |
-| 8 | Subway | 20000 | 30000 |
-| 9 | Light Rail | 20000 | 30000 |
-| 10 | Monorail | 20000 | 40000 |
+| 8 | Subway | 20000 | 80000 |
+| 9 | Light Rail | 20000 | 80000 |
+| 10 | Monorail | 20000 | 80000 |
 | 11 | One-Way Road | 0 | 10000 |
 | 12 | Real Highway (Dirty Road) | 50000 | 50000 |
 | 13 | Ground Highway | 100000 | 100000 |
@@ -112,7 +112,7 @@ ParentCohort=Key:{0x00000000,0x00000000,0x00000000}
 PropCount=0x00000003
 0x00000020:{"Exemplar Name"}=String:1:{"Patch: Universal CAP"}
 0x0062E78A:{"Exemplar Patch Targets"}=Uint32:2:{0xE7E2C2DB,0x4A1F3CE6}
-0x4A1F38C5:{"Demand: Commercical Cap Relief for Connections"}=Float32:13:{10000,40000,100000,10000,-1000,-1000,20000,30000,30000,40000,10000,50000,100000}
+0x4A1F38C5:{"Demand: Commercical Cap Relief for Connections"}=Float32:13:{10000,60000,100000,10000,-1000,-1000,20000,80000,80000,80000,10000,50000,100000}
 ```
 
 Each property line follows the pattern `0xPROPERTYID:{"Name"}=Type:Reps:{values}`, where `Reps` is `0` for a single value and the number of values for a list.
