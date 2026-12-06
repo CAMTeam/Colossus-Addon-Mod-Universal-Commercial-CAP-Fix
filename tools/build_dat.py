@@ -3,7 +3,8 @@
 
 Every entry is a file with a matching ``.TGI`` file (Type, Group, Instance on three lines):
 
-* ``*.txt`` with an ``EQZT1###`` header -> binary exemplar / cohort (``EQZB1###`` / ``CQZB1###``)
+* ``*.txt`` with an ``EQZT1###`` header -> binary exemplar / cohort (``EQZB1###`` / ``CQZB1###``);
+  the ``ParentCohort`` key is read as Group, Instance, Type and written as Type, Group, Instance
 * ``*.txt`` with type 0x2026960B        -> LTEXT (UTF-16)
 * any other file                        -> copied as-is (e.g. ``.lua``)
 
@@ -66,14 +67,18 @@ def encode_exemplar(text, where):
     if not lines or lines[0][:4] not in ("EQZT", "CQZT"):
         raise BuildError(f"{where}: missing EQZT1### / CQZT1### header")
     kind = lines[0][0]  # 'E' exemplar, 'C' cohort
-    parent = [0, 0, 0]
+    parent = (0, 0, 0)  # Type, Group, Instance, the order of the binary format
     declared = None
     props = []
     for n, line in enumerate(lines[1:], start=2):
         if line.startswith("ParentCohort"):
-            parent = [parse_int(x) for x in re.findall(r"0x[0-9A-Fa-f]+", line)]
-            if len(parent) != 3:
-                raise BuildError(f"{where}:{n}: ParentCohort needs 3 values")
+            # Text exemplars list the parent cohort key as Group, Instance, Type
+            # (a quirk of the Maxis format), not as Type, Group, Instance.
+            values = [parse_int(x) for x in re.findall(r"0x[0-9A-Fa-f]+", line)]
+            if len(values) != 3:
+                raise BuildError(f"{where}:{n}: ParentCohort needs 3 values (Group, Instance, Type)")
+            group, instance, type_id = values
+            parent = (type_id, group, instance)
             continue
         if line.startswith("PropCount"):
             declared = parse_int(line.split("=", 1)[1])

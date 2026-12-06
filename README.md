@@ -116,6 +116,8 @@ PropCount=0x00000003
 0x4A1F38C5:{"Demand: Commercical Cap Relief for Connections"}=Float32:13:{10000,60000,100000,10000,-1000,-1000,20000,80000,80000,80000,10000,50000,100000}
 ```
 
+`ParentCohort` gives the key of the parent cohort in the order **Group, Instance, Type**, the order used by text exemplars, not the Type, Group, Instance order of `.TGI` files. The build writes it to the binary entry as Type, Group, Instance. All entries here have no parent cohort (`0x00000000` three times).
+
 Each property line follows the pattern `0xPROPERTYID:{"Name"}=Type:Reps:{values}`, where `Reps` is `0` for a single value and the number of values for a list.
 
 - Property names come from [New_Properties.xml-patches](https://github.com/UlisseWolf/New_Properties.xml-patches).
@@ -189,7 +191,7 @@ The workflows in `.github/workflows` run only for the `master` branch:
 - `build.yml` builds the `.dat` files and the release folder with `tools/make_package.py` on every push to `master`
   and every pull request into `master`, and keeps the folder as a workflow artifact. Work on `staging` is built when
   it is merged or proposed into `master`.
-- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v2.2.0-rc.1` for a prerelease). It refuses tags on commits
+- `release.yml` runs for a `vMAJOR.MINOR.PATCH` tag (or `v4.1.0-rc.1` for a prerelease). It refuses tags on commits
   that are not in `master`, tags that do not match the [`VERSION`](VERSION) file and a release readme that does not
   show the same version. Then the reusable workflow of
   [sc4-dll-actions](https://github.com/memo33/sc4-dll-actions) builds
@@ -201,7 +203,7 @@ To release, bump `VERSION` and the version in `package/readme_Colossus_Addon_Mod
 
 ```sh
 git checkout master && git merge staging && git push origin master
-git tag v2.1.0 && git push origin v2.1.0
+git tag v4.0.0 && git push origin v4.0.0
 ```
 
 Anyone can check a download:

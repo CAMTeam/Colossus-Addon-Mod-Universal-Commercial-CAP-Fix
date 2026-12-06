@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.0
+
+### Fixed
+
+- **Build script:** `tools/build_dat.py` now reads the `ParentCohort` key of text exemplars in the order Group, Instance, Type, the order used by text exemplars, and writes it to the binary entry as Type, Group, Instance. Before, it assumed Type, Group, Instance in the text too. No released file is affected, because no entry has a parent cohort: the `.dat` files are the same as in 2.1.0.
+
 ## 2.1.0
 
 First version published from this repository, based on the hand-made `Colossus_Addon_Mod_-_Universal_Commercial_CAP_Fix.zip` archive.
